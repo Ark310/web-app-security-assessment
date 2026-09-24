@@ -1,0 +1,69 @@
+# OWASP ZAP Automation Framework plan: authenticated baseline scan.
+# Placeholders only. Point it at an environment you are AUTHORIZED to test (see the RoE).
+# Run:  zap.sh -cmd -autorun config/zap-automation.example.yaml
+# Credentials come from environment variables. Never commit real ones.
+
+env:
+  contexts:
+    - name: target-app
+      urls:
+        - https://staging.example.com
+      includePaths:
+        - "https://staging.example.com/.*"
+      excludePaths:
+        - "https://staging.example.com/logout.*"      # keep the session alive
+        - "https://staging.example.com/.*delete.*"    # avoid destructive actions
+      authentication:
+        method: form
+        parameters:
+          loginPageUrl: https://staging.example.com/login
+          loginRequestUrl: https://staging.example.com/login
+          loginRequestBody: "username={%username%}&password={%password%}"
+        verification:
+          method: response
+          loggedInRegex: "\\QSign out\\E"
+          loggedOutRegex: "\\QSign in\\E"
+      users:
+        - name: test-user
+          credentials:
+            username: ${ZAP_TEST_USER}
+            password: ${ZAP_TEST_PASSWORD}
+  parameters:
+    failOnError: true
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+
+  - type: spider
+    parameters:
+      context: target-app
+      user: test-user
+      maxDuration: 10          # minutes
+
+  - type: spiderAjax
+    parameters:
+      context: target-app
+      user: test-user
+      maxDuration: 10
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  # Active scanning sends attack payloads. Enable only if the RoE allows it, within the agreed
+  # window and rate limit.
+  # - type: activeScan
+  #   parameters:
+  #     context: target-app
+  #     user: test-user
+  #     maxRuleDurationInMins: 5
+  #     maxScanDurationInMins: 60
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: ./evidence        # git-ignored. Store it in the private evidence location
+      reportTitle: Baseline scan
