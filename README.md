@@ -25,6 +25,10 @@
 
 ---
 
+<!-- showcase:banner:start -->
+> 🧭 Part of **Abdul Raqeeb Khatri's portfolio**: [📂 Hub](https://github.com/Ark310/portfolio) · [🌐 Site](https://ark310.github.io) · [💼 Experience](https://github.com/Ark310/experience)
+<!-- showcase:banner:end -->
+
 ## Overview
 
 Support teams often inherit a customer-facing web portal with no security baseline. This kit turns
@@ -35,6 +39,20 @@ application, with the paperwork a client or auditor expects:
 2. **Test methodically**: an OWASP WSTG-aligned checklist, run manually and with scanners.
 3. **Rate consistently**: CVSS base score, adjusted for business context.
 4. **Report usefully**: executive summary, per-finding write-ups with remediation, and a retest plan.
+
+<!-- showcase:why-impact:start -->
+## 💡 Why I Built It
+
+Support teams often inherit a customer-facing portal with no security baseline, and a one-off pentest doesn't leave a repeatable process behind.
+
+## 📈 Impact
+
+- Turns one assessment into a reusable kit: rules of engagement, checklist, severity model and report template.
+- Findings are rated consistently with CVSS, adjusted for business context.
+- The real engagement stays confidential; only the generalized method is public.
+
+`OWASP WSTG` · `CVSS-rated`
+<!-- showcase:why-impact:end -->
 
 ## What's inside
 
@@ -106,3 +124,9 @@ in most jurisdictions. These templates are provided for defensive, authorized as
 ## License
 
 [MIT](LICENSE) © 2026 Abdul Raqeeb Khatri
+
+<!-- showcase:footer:start -->
+---
+
+<p align="center"><a href="https://github.com/Ark310/portfolio">← Back to the portfolio hub</a> · <a href="https://ark310.github.io">Interactive site</a> · <a href="https://github.com/Ark310/experience">Experience</a></p>
+<!-- showcase:footer:end -->
