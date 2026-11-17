@@ -34,6 +34,23 @@
 - `<anything else>`
 
 **Test accounts**: `<n>` accounts per role (`<roles>`), created for this engagement and disabled when it closes.
+Passwords are handed over out-of-band and never written into this document.
+For tenant-isolation testing, provide accounts in **at least two organisations**. Otherwise record that
+only horizontal and vertical checks within one organisation are possible.
+
+**Environment parity**: `<Is the target an exact clone of production? List the known differences
+(extra apps on the host, different headers or builds), so findings can be labelled by production applicability.>`
+
+## 3a. Engagement model
+
+| Item | Agreed value |
+|---|---|
+| Knowledge | `<black-box / grey-box (accounts + some docs) / white-box (source)>` |
+| Testing depth | `<passive only / active non-destructive / active + intrusive>` (intrusive only on an isolated instance, see `methodology/isolated-test-instance.md`) |
+| Data on the target | `<synthetic / scrubbed with residual real data / real>`. Any personal data encountered is redacted in every output |
+| Request signing / payload encryption | `<none / tested through the real client / bypass provided for tooling>` |
+| Email delivery for reset flows | `<test mailbox provided / not provided: reset flows tested only up to the send step>` |
+| WAF / allow-listing | `<tester IP allow-listed / tested as-is>` |
 
 ## 4. Schedule & windows
 
@@ -55,6 +72,10 @@
    - a **critical** issue is confirmed.
 4. Don't pivot beyond the application into internal networks.
 5. Don't keep any real data you encounter. Record its existence only.
+6. Credentials, tokens or keys found in the test environment are reported and are **never** used
+   against any other environment.
+7. If a precondition in this document is withdrawn (e.g. an isolated instance or a signing bypass), record the
+   revision and its date here, and reduce the testing depth to match.
 
 ## 6. Data handling
 

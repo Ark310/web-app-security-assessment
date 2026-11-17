@@ -58,11 +58,12 @@ Support teams often inherit a customer-facing portal with no security baseline, 
 
 | Path | What it is |
 |---|---|
-| [`templates/rules-of-engagement.md`](templates/rules-of-engagement.md) | Authorization, scope, schedule, contacts, data handling and stop conditions, to fill in and sign before testing |
+| [`templates/rules-of-engagement.md`](templates/rules-of-engagement.md) | Authorization, scope, engagement model, environment parity, schedule, contacts, data handling and stop conditions, to fill in and sign before testing |
 | [`methodology/testing-checklist.md`](methodology/testing-checklist.md) | Phase-by-phase checklist mapped to OWASP WSTG categories |
-| [`methodology/severity-model.md`](methodology/severity-model.md) | How findings are rated: CVSS base score, then business-context adjustment and SLA |
+| [`methodology/severity-model.md`](methodology/severity-model.md) | How findings are rated: CVSS base score and OWASP Top 10 mapping, conditional and carried findings, then business-context adjustment and SLA |
+| [`methodology/isolated-test-instance.md`](methodology/isolated-test-instance.md) | Passive vs. active: when intrusive tests need an isolated, synthetic-data clone, and what to report until one exists |
 | [`templates/finding.md`](templates/finding.md) | One-finding write-up template (description, impact, evidence handling, remediation, retest) |
-| [`templates/assessment-report.md`](templates/assessment-report.md) | Full report skeleton: executive summary, scope, method, findings table, remediation plan |
+| [`templates/assessment-report.md`](templates/assessment-report.md) | Full report skeleton: executive summary, scope, method, findings table, pending active tests, priority roadmap, remediation plan |
 | [`config/zap-automation.example.yaml`](config/zap-automation.example.yaml) | OWASP ZAP Automation Framework plan for an authenticated baseline scan (placeholders only) |
 
 ## Methodology at a glance
@@ -79,6 +80,9 @@ flowchart LR
 ```
 
 - **Staging first, always.** Production is out of scope unless the RoE explicitly says otherwise.
+- **Passive before active, and active only where it is safe.** Intrusive tests run only on an isolated
+  instance with synthetic data. Until one exists, unconfirmed weaknesses are reported as *conditional*
+  together with the test that would confirm them.
 - **Least-damage testing.** No denial of service, no destructive payloads, no real customer data.
   Test accounts are created for the engagement and removed afterwards.
 - **Evidence stays private.** Screenshots, requests and logs go to an access-controlled location
@@ -108,13 +112,18 @@ cd web-app-security-assessment
 | 2026-09-03 | Wrote the rules of engagement and scope, then ran the authorized staging assessment of a support portal (manual testing plus automated baseline). |
 | 2026-09-04 | Triage, severity rating and the confidential report, using a Claude Code session to structure findings and remediation guidance. |
 | 2026-09-24 | Generalized the process into this public kit. All engagement-specific content was left out. |
+| 2026-10-13 | Follow-up staging review, done as static analysis of passive recon with no intrusive testing on the internet-facing host. Its lessons were folded in: the passive-vs-active rule, conditional and carried ratings, a wider checklist, and a roadmap-style report. |
 
 ## 🤖 Built with AI
 
 - The assessment workflow and report structure were developed in **1 Claude Code session**
   (September 2026), with Claude helping organise the methodology, the severity rationale and the
   remediation write-ups. All testing decisions and every finding were made and verified by me.
+- The October follow-up review was AI-assisted in the same way. Its findings stay confidential, and only
+  the generic lessons are published here.
 - This public kit was assembled with Claude Code. Commits carry a `Co-Authored-By: Claude` trailer.
+
+Designed and built by Abdul Raqeeb Khatri, with Claude Code and Codex as AI pair-programmers.
 
 ## ⚖️ Responsible use
 
